@@ -146,6 +146,18 @@ legend{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:upperca
 .share-btns .btn-line{color:var(--ink)}
 .share-btns .copied{background:var(--ink);color:#fff}
 
+/* ---------- member map ---------- */
+.map-sec{background:var(--paper);padding:90px 24px}
+.map-sec .wrap{max-width:1240px;display:flex;flex-wrap:wrap;gap:48px;align-items:stretch}
+.map-copy{flex:1 1 400px;max-width:440px;display:flex;flex-direction:column;gap:18px}
+.map-copy .eyebrow{margin:0;color:var(--teal)}
+.map-copy h2{margin:0;font-size:clamp(40px,4.4vw,58px);line-height:1.04}
+.map-copy .big{margin:6px 0 0;font-size:clamp(22px,2.1vw,28px);line-height:1.35;font-weight:600}
+.map-copy .sub{margin:0;font-size:20px;line-height:1.5;color:#24403A}
+.map-cta{margin-top:auto;padding-top:22px;border-top:2px solid var(--ink);display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.map-cta p{margin:0;font-size:19px;line-height:1.45;font-weight:600}
+.map-board{flex:999 1 520px;min-width:0;background:var(--ink);border-radius:22px;padding:clamp(18px,3vw,40px);box-shadow:inset 0 0 0 10px var(--deep),inset 0 0 0 12px #0B241F}
+.map-board svg{display:block;width:100%;height:auto}
 /* ---------- small screens ---------- */
 @media (max-width:700px){
   .doc-inner,.thanks .doc-inner{padding:40px 22px 32px}
