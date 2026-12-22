@@ -150,8 +150,7 @@
 </section>
 
 <!-- MEMBER MAP -->
-<!-- To add a tack: change the county counts in member-map\build-map-section.ps1 and rerun it, or copy a <use href="#map-tack" .../> line under that county's comment and shift x by 15 (next spot in the row) or y by 15 (next row).
-     To shade a new county: change that county's fill from #F1F6F1 to #A8E0CC (search for its name). -->
+<!-- To update the map: change the county numbers in member-map\build-map-section.ps1 and rerun it, or edit the number inside a pin's <text> tag below. -->
 <section id="map" class="map-sec">
 <div class="wrap">
 <div class="map-copy">
@@ -165,10 +164,11 @@
 </div>
 </div>
 <div class="map-board">
-<svg viewBox="-10 -10 1030 930" role="img" aria-label="Map of West Virginia's counties with thumbtacks where coalition members and pledge signers live">
+<svg viewBox="-10 -10 1030 930" role="img" aria-label="Map of West Virginia's counties with a pin showing how many coalition members and pledge signers live in each county">
 <defs>
 <filter id="map-lift" x="-10%" y="-10%" width="125%" height="125%"><feDropShadow dx="7" dy="10" stdDeviation="5" flood-color="#000000" flood-opacity="0.45"/></filter>
-<g id="map-tack"><circle cx="1.6" cy="2" r="7" fill="rgba(0,0,0,0.28)"/><circle r="7" fill="#B5232F"/><circle r="7" fill="none" stroke="#5E0F17" stroke-width="1.2"/><circle cx="-2.4" cy="-2.4" r="2.3" fill="#FFFFFF" opacity="0.6"/></g>
+<filter id="pin-shadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="1.5" dy="2.5" stdDeviation="1.5" flood-color="#000000" flood-opacity="0.35"/></filter>
+<path id="map-pin" d="M0 0 C -0.28 -0.42, -0.78 -0.78, -0.78 -1.25 a0.78 0.78 0 1 1 1.56 0 C 0.78 -0.78, 0.28 -0.42, 0 0 Z" fill="#B5232F" stroke="#5E0F17" stroke-width="0.07" filter="url(#pin-shadow)"/>
 </defs>
 <path d="M638.1 376.9L645.2 375.4L668.8 352.7L677.4 353.0L681.0 345.3L684.6 338.2L706.7 325.0L716.0 308.5L721.8 308.1L743.9 316.9L751.8 305.0L779.0 270.2L788.3 272.4L779.0 275.5L788.3 279.5L789.7 285.2L803.3 292.7L816.2 292.5L821.2 296.4L841.2 297.3L851.2 288.9L846.2 278.2L855.5 278.4L847.6 271.3L857.7 273.8L858.4 268.5L867.7 266.7L881.3 271.1L897.7 251.5L914.9 255.9L929.9 270.9L932.8 275.5L945.6 271.1L957.8 276.2L967.8 275.3L967.8 283.4L956.4 286.7L962.1 298.0L969.3 294.0L969.3 303.0L975.0 306.3L977.1 318.2L983.6 320.8L987.1 330.3L982.8 344.2L990.0 347.2L983.6 357.1L968.5 395.6L927.8 361.8L889.1 329.4L865.5 310.3L862.7 323.9L866.2 330.1L862.0 338.0L867.0 340.4L850.5 363.7L854.8 367.0L846.9 378.9L854.1 386.8L842.6 400.5L833.3 406.9L826.2 415.2L820.5 421.4L824.8 424.9L814.7 438.8L809.7 434.1L799.0 448.7L791.9 453.9L791.9 446.0L775.4 461.6L761.1 490.2L736.1 468.0L723.9 490.7L717.5 501.2L716.7 516.9L711.0 516.6L690.3 563.3L673.1 580.2L640.2 568.6L628.0 544.6L605.9 534.2L595.9 560.9L598.0 575.2L589.4 588.4L573.7 607.5L576.5 617.4L569.4 621.8L551.5 639.6L546.5 651.9L550.8 658.3L543.6 669.3L533.6 689.3L524.3 697.9L499.3 723.4L484.3 748.1L485.7 756.0L477.1 764.6L480.0 773.6L492.1 781.1L483.5 789.9L470.7 797.3L470.0 804.4L479.3 805.3L476.4 811.6L441.3 833.2L437.1 830.3L434.2 818.5L425.6 820.4L412.0 830.8L382.7 846.4L379.8 840.7L364.8 832.1L364.8 831.9L359.8 843.5L366.2 853.0L352.6 863.3L340.5 866.9L340.5 864.4L314.0 870.4L291.8 881.6L272.5 865.1L264.7 855.2L258.9 859.8L253.2 871.9L236.8 875.7L235.3 882.3L226.0 888.6L201.7 890.2L189.5 880.7L188.1 874.3L179.5 868.8L166.7 868.2L161.6 856.7L151.6 849.9L150.2 830.1L139.5 825.3L138.8 818.0L151.6 810.5L143.8 804.2L133.8 805.0L113.7 798.4L111.6 790.3L105.9 790.1L100.8 781.3L94.4 781.7L89.4 772.5L78.7 770.1L70.8 752.0L69.4 740.6L62.2 736.4L52.9 723.0L53.6 715.5L42.9 711.3L37.9 699.7L45.1 690.7L34.3 685.8L27.9 668.2L20.7 658.3L10.0 650.2L10.0 641.8L15.7 641.8L16.4 622.5L22.9 618.1L23.6 605.3L17.9 597.4L18.6 577.6L27.2 582.4L35.8 580.4L56.5 573.2L72.9 570.8L76.5 560.0L80.1 536.4L93.7 534.2L103.0 527.2L100.8 505.0L93.7 481.9L108.7 470.4L108.7 455.7L117.3 440.3L131.6 422.3L140.9 431.1L148.8 431.3L157.4 448.7L151.6 454.8L155.2 460.8L165.9 457.0L168.1 447.8L174.5 443.4L181.0 448.9L183.8 424.5L176.7 418.1L174.5 408.6L187.4 405.1L186.0 383.3L191.7 374.3L198.8 371.7L201.0 359.6L223.2 361.1L225.3 342.8L243.2 326.1L249.6 325.0L262.5 342.0L282.5 330.7L294.7 329.0L302.6 317.1L312.6 312.5L316.2 304.8L329.0 291.4L347.6 274.2L360.5 270.7L363.4 252.4L369.8 245.0L362.7 235.7L371.2 225.2L372.0 212.0L378.4 207.6L375.5 194.4L384.8 196.8L383.4 185.3L388.4 180.9L389.8 165.1L388.4 154.1L394.8 147.5L395.6 133.2L399.9 125.9L405.6 110.8L412.7 105.7L416.3 91.4L414.9 78.9L410.6 72.5L417.0 54.9L410.6 36.4L402.7 24.3L409.2 15.7L419.2 15.9L432.0 10.0L432.0 51.4L432.8 71.2L432.0 132.8L432.0 169.3L432.0 183.1L432.8 201.4L432.0 245.0L452.1 245.0L552.2 245.0L583.0 245.0L640.2 245.0L638.1 376.9Z" fill="#F1F6F1" filter="url(#map-lift)"/>
 <g stroke="#9CC9C0" stroke-width="1.4" stroke-linejoin="round">
@@ -219,7 +219,7 @@
 <path d="M245.3 688.9L249.6 694.0L260.4 693.5L267.5 691.8L276.1 702.8L277.5 714.0L321.9 717.5L325.5 727.8L341.2 728.5L347.6 732.0L357.6 745.4L351.9 751.8L356.9 755.1L360.5 767.0L346.9 758.6L323.3 777.3L324.0 785.2L317.6 791.0L309.7 788.8L296.8 794.5L292.6 811.0L274.7 800.2L272.5 788.8L245.3 741.0L233.9 739.3L233.9 732.2L224.6 726.3L224.6 706.5L228.9 693.1L235.3 688.7L245.3 688.9Z" fill="#A8E0CC"><title>Raleigh County</title></path>
 <path d="M475.7 403.1L490.7 400.7L502.1 407.1L510.0 419.8L525.0 420.1L525.0 435.9L518.6 443.2L514.3 456.1L516.5 470.4L510.7 494.6L488.6 495.3L480.0 507.8L472.1 510.5L465.7 498.6L457.8 499.5L454.2 488.9L458.5 461.6L462.8 458.6L466.4 444.9L472.1 441.0L472.1 426.2L475.7 403.1Z" fill="#A8E0CC"><title>Upshur County</title></path>
 <path d="M16.4 622.5L22.9 618.1L23.6 605.3L17.9 597.4L18.6 577.6L27.2 582.4L35.8 580.4L67.9 607.3L74.4 600.9L82.2 607.9L76.5 610.1L77.2 624.2L84.4 627.1L80.1 648.6L85.1 658.1L98.7 673.9L76.5 700.1L52.9 723.0L53.6 715.5L42.9 711.3L37.9 699.7L45.1 690.7L34.3 685.8L27.9 668.2L20.7 658.3L10.0 650.2L10.0 641.8L15.7 641.8L16.4 622.5Z" fill="#F1F6F1"><title>Wayne County</title></path>
-<path d="M76.5 700.1L98.7 673.9L85.1 658.1L80.1 648.6L84.4 627.1L89.4 616.3L95.8 611.7L102.3 598.7L113.7 597.6L118.0 591.7L128.0 589.9L127.3 611.5L138.0 617.4L153.8 602.2L173.8 604.9L176.7 618.1L175.2 629.3L170.2 632.1L166.7 641.4L159.5 642.7L161.6 650.6L151.6 646.7L146.6 655.2L143.1 672.8L150.9 679.2L128.0 681.9L99.4 692.2L76.5 700.1Z" fill="#F1F6F1"><title>Lincoln County</title></path>
+<path d="M76.5 700.1L98.7 673.9L85.1 658.1L80.1 648.6L84.4 627.1L89.4 616.3L95.8 611.7L102.3 598.7L113.7 597.6L118.0 591.7L128.0 589.9L127.3 611.5L138.0 617.4L153.8 602.2L173.8 604.9L176.7 618.1L175.2 629.3L170.2 632.1L166.7 641.4L159.5 642.7L161.6 650.6L151.6 646.7L146.6 655.2L143.1 672.8L150.9 679.2L128.0 681.9L99.4 692.2L76.5 700.1Z" fill="#A8E0CC"><title>Lincoln County</title></path>
 <path d="M452.1 245.0L552.2 245.0L583.0 245.0L578.0 269.8L555.8 306.1L556.5 318.0L547.9 313.8L542.2 310.9L505.0 273.3L466.4 272.9L457.1 266.5L454.9 245.8L452.1 245.0Z" fill="#A8E0CC"><title>Monongalia County</title></path>
 <path d="M339.8 501.9L402.0 457.0L407.7 459.2L414.9 454.2L419.9 465.8L431.3 464.9L441.3 472.4L439.2 480.8L447.1 486.5L444.9 496.4L434.2 520.4L406.3 551.0L392.7 548.3L386.3 551.0L379.1 542.8L360.5 555.8L352.6 546.1L351.2 537.3L342.6 533.8L341.2 525.7L330.5 514.7L339.8 501.9Z" fill="#F1F6F1"><title>Braxton County</title></path>
 <path d="M262.5 342.0L282.5 330.7L294.7 329.0L302.6 317.1L312.6 312.5L324.0 307.6L331.2 311.4L334.8 339.8L327.6 345.5L312.6 349.2L292.6 350.8L289.0 360.9L284.7 354.7L271.8 353.2L262.5 342.0Z" fill="#F1F6F1"><title>Pleasants County</title></path>
@@ -230,117 +230,59 @@
 </g>
 <path d="M638.1 376.9L645.2 375.4L668.8 352.7L677.4 353.0L681.0 345.3L684.6 338.2L706.7 325.0L716.0 308.5L721.8 308.1L743.9 316.9L751.8 305.0L779.0 270.2L788.3 272.4L779.0 275.5L788.3 279.5L789.7 285.2L803.3 292.7L816.2 292.5L821.2 296.4L841.2 297.3L851.2 288.9L846.2 278.2L855.5 278.4L847.6 271.3L857.7 273.8L858.4 268.5L867.7 266.7L881.3 271.1L897.7 251.5L914.9 255.9L929.9 270.9L932.8 275.5L945.6 271.1L957.8 276.2L967.8 275.3L967.8 283.4L956.4 286.7L962.1 298.0L969.3 294.0L969.3 303.0L975.0 306.3L977.1 318.2L983.6 320.8L987.1 330.3L982.8 344.2L990.0 347.2L983.6 357.1L968.5 395.6L927.8 361.8L889.1 329.4L865.5 310.3L862.7 323.9L866.2 330.1L862.0 338.0L867.0 340.4L850.5 363.7L854.8 367.0L846.9 378.9L854.1 386.8L842.6 400.5L833.3 406.9L826.2 415.2L820.5 421.4L824.8 424.9L814.7 438.8L809.7 434.1L799.0 448.7L791.9 453.9L791.9 446.0L775.4 461.6L761.1 490.2L736.1 468.0L723.9 490.7L717.5 501.2L716.7 516.9L711.0 516.6L690.3 563.3L673.1 580.2L640.2 568.6L628.0 544.6L605.9 534.2L595.9 560.9L598.0 575.2L589.4 588.4L573.7 607.5L576.5 617.4L569.4 621.8L551.5 639.6L546.5 651.9L550.8 658.3L543.6 669.3L533.6 689.3L524.3 697.9L499.3 723.4L484.3 748.1L485.7 756.0L477.1 764.6L480.0 773.6L492.1 781.1L483.5 789.9L470.7 797.3L470.0 804.4L479.3 805.3L476.4 811.6L441.3 833.2L437.1 830.3L434.2 818.5L425.6 820.4L412.0 830.8L382.7 846.4L379.8 840.7L364.8 832.1L364.8 831.9L359.8 843.5L366.2 853.0L352.6 863.3L340.5 866.9L340.5 864.4L314.0 870.4L291.8 881.6L272.5 865.1L264.7 855.2L258.9 859.8L253.2 871.9L236.8 875.7L235.3 882.3L226.0 888.6L201.7 890.2L189.5 880.7L188.1 874.3L179.5 868.8L166.7 868.2L161.6 856.7L151.6 849.9L150.2 830.1L139.5 825.3L138.8 818.0L151.6 810.5L143.8 804.2L133.8 805.0L113.7 798.4L111.6 790.3L105.9 790.1L100.8 781.3L94.4 781.7L89.4 772.5L78.7 770.1L70.8 752.0L69.4 740.6L62.2 736.4L52.9 723.0L53.6 715.5L42.9 711.3L37.9 699.7L45.1 690.7L34.3 685.8L27.9 668.2L20.7 658.3L10.0 650.2L10.0 641.8L15.7 641.8L16.4 622.5L22.9 618.1L23.6 605.3L17.9 597.4L18.6 577.6L27.2 582.4L35.8 580.4L56.5 573.2L72.9 570.8L76.5 560.0L80.1 536.4L93.7 534.2L103.0 527.2L100.8 505.0L93.7 481.9L108.7 470.4L108.7 455.7L117.3 440.3L131.6 422.3L140.9 431.1L148.8 431.3L157.4 448.7L151.6 454.8L155.2 460.8L165.9 457.0L168.1 447.8L174.5 443.4L181.0 448.9L183.8 424.5L176.7 418.1L174.5 408.6L187.4 405.1L186.0 383.3L191.7 374.3L198.8 371.7L201.0 359.6L223.2 361.1L225.3 342.8L243.2 326.1L249.6 325.0L262.5 342.0L282.5 330.7L294.7 329.0L302.6 317.1L312.6 312.5L316.2 304.8L329.0 291.4L347.6 274.2L360.5 270.7L363.4 252.4L369.8 245.0L362.7 235.7L371.2 225.2L372.0 212.0L378.4 207.6L375.5 194.4L384.8 196.8L383.4 185.3L388.4 180.9L389.8 165.1L388.4 154.1L394.8 147.5L395.6 133.2L399.9 125.9L405.6 110.8L412.7 105.7L416.3 91.4L414.9 78.9L410.6 72.5L417.0 54.9L410.6 36.4L402.7 24.3L409.2 15.7L419.2 15.9L432.0 10.0L432.0 51.4L432.8 71.2L432.0 132.8L432.0 169.3L432.0 183.1L432.8 201.4L432.0 245.0L452.1 245.0L552.2 245.0L583.0 245.0L640.2 245.0L638.1 376.9Z" fill="none" stroke="#10302A" stroke-width="3" stroke-linejoin="round"/>
 <g font-family="'Barlow Condensed', sans-serif" font-weight="700" font-size="17" letter-spacing="1" fill="#10302A" text-anchor="middle" stroke="#F1F6F1" stroke-width="4" stroke-linejoin="round" paint-order="stroke">
-<text x="241.5" y="679">KANAWHA</text>
-<text x="93.2" y="622.9">CABELL</text>
-<text x="379.8" y="215.4" text-anchor="end">MARSHALL</text>
-<text x="320.3" y="706.0">FAYETTE</text>
-<text x="149.1" y="602.1">PUTNAM</text>
-<text x="538.5" y="299.6">MONONGALIA</text>
-<text x="489.2" y="483.2">UPSHUR</text>
-<text x="314.1" y="859.3">MERCER</text>
-<text x="522" y="628.4">POCAHONTAS</text>
-<text x="560.5" y="514.8">RANDOLPH</text>
-<text x="435.5" y="458.0">LEWIS</text>
-<text x="460.1" y="384.4">HARRISON</text>
-<text x="481.8" y="331.7">MARION</text>
-<text x="150.1" y="756.2">LOGAN</text>
-<text x="201.8" y="499.1">JACKSON</text>
-<text x="287.1" y="771.8">RALEIGH</text>
+<text x="379.8" y="200.4" text-anchor="end">MARSHALL</text>
+<text x="556.5" y="245.1" text-anchor="start">MONONGALIA</text>
+<text x="449.8" y="286.2" text-anchor="end">MARION</text>
+<text x="432.1" y="345.9" text-anchor="end">HARRISON</text>
+<text x="407.5" y="417.5" text-anchor="end">LEWIS</text>
+<text x="517.2" y="444.7" text-anchor="start">UPSHUR</text>
+<text x="201.8" y="490.6">JACKSON</text>
+<text x="560.5" y="506.3">RANDOLPH</text>
+<text x="155.1" y="578.6">PUTNAM</text>
+<text x="69.2" y="563.4" text-anchor="end">CABELL</text>
+<text x="241.5" y="618">KANAWHA</text>
+<text x="534" y="619.9">POCAHONTAS</text>
+<text x="103.3" y="627.9" text-anchor="end">LINCOLN</text>
+<text x="320.3" y="697.5">FAYETTE</text>
+<text x="150.1" y="747.7">LOGAN</text>
+<text x="287.1" y="763.3">RALEIGH</text>
+<text x="314.1" y="856.8">MERCER</text>
 </g>
-<g class="pins">
-<!-- Kanawha County (44) -->
-<use href="#map-tack" x="202.5" y="564"/>
-<use href="#map-tack" x="215.5" y="564"/>
-<use href="#map-tack" x="228.5" y="564"/>
-<use href="#map-tack" x="241.5" y="564"/>
-<use href="#map-tack" x="254.5" y="564"/>
-<use href="#map-tack" x="267.5" y="564"/>
-<use href="#map-tack" x="189.5" y="577"/>
-<use href="#map-tack" x="202.5" y="577"/>
-<use href="#map-tack" x="215.5" y="577"/>
-<use href="#map-tack" x="228.5" y="577"/>
-<use href="#map-tack" x="241.5" y="577"/>
-<use href="#map-tack" x="254.5" y="577"/>
-<use href="#map-tack" x="267.5" y="577"/>
-<use href="#map-tack" x="189.5" y="590"/>
-<use href="#map-tack" x="202.5" y="590"/>
-<use href="#map-tack" x="215.5" y="590"/>
-<use href="#map-tack" x="228.5" y="590"/>
-<use href="#map-tack" x="241.5" y="590"/>
-<use href="#map-tack" x="254.5" y="590"/>
-<use href="#map-tack" x="267.5" y="590"/>
-<use href="#map-tack" x="189.5" y="603"/>
-<use href="#map-tack" x="202.5" y="603"/>
-<use href="#map-tack" x="215.5" y="603"/>
-<use href="#map-tack" x="228.5" y="603"/>
-<use href="#map-tack" x="241.5" y="603"/>
-<use href="#map-tack" x="254.5" y="603"/>
-<use href="#map-tack" x="267.5" y="603"/>
-<use href="#map-tack" x="189.5" y="616"/>
-<use href="#map-tack" x="202.5" y="616"/>
-<use href="#map-tack" x="215.5" y="616"/>
-<use href="#map-tack" x="228.5" y="616"/>
-<use href="#map-tack" x="241.5" y="616"/>
-<use href="#map-tack" x="254.5" y="616"/>
-<use href="#map-tack" x="267.5" y="616"/>
-<use href="#map-tack" x="280.5" y="616"/>
-<use href="#map-tack" x="215.5" y="629"/>
-<use href="#map-tack" x="228.5" y="629"/>
-<use href="#map-tack" x="241.5" y="629"/>
-<use href="#map-tack" x="254.5" y="629"/>
-<use href="#map-tack" x="267.5" y="629"/>
-<use href="#map-tack" x="228.5" y="642"/>
-<use href="#map-tack" x="241.5" y="642"/>
-<use href="#map-tack" x="254.5" y="642"/>
-<use href="#map-tack" x="241.5" y="655"/>
-<!-- Cabell County (6) -->
-<use href="#map-tack" x="85.7" y="565.4"/>
-<use href="#map-tack" x="100.7" y="565.4"/>
-<use href="#map-tack" x="85.7" y="580.4"/>
-<use href="#map-tack" x="100.7" y="580.4"/>
-<use href="#map-tack" x="85.7" y="595.4"/>
-<use href="#map-tack" x="100.7" y="595.4"/>
-<!-- Marshall County (4) -->
-<use href="#map-tack" x="396.3" y="201.9"/>
-<use href="#map-tack" x="411.3" y="201.9"/>
-<use href="#map-tack" x="396.3" y="216.9"/>
-<use href="#map-tack" x="411.3" y="216.9"/>
-<!-- Fayette County (4) -->
-<use href="#map-tack" x="297.8" y="678.5"/>
-<use href="#map-tack" x="312.8" y="678.5"/>
-<use href="#map-tack" x="327.8" y="678.5"/>
-<use href="#map-tack" x="342.8" y="678.5"/>
-<!-- Putnam County (5) -->
-<use href="#map-tack" x="147.6" y="544.6"/>
-<use href="#map-tack" x="162.6" y="544.6"/>
-<use href="#map-tack" x="147.6" y="559.6"/>
-<use href="#map-tack" x="162.6" y="559.6"/>
-<use href="#map-tack" x="155.1" y="574.6"/>
-<!-- Monongalia County (2) -->
-<use href="#map-tack" x="515.0" y="272.1"/>
-<use href="#map-tack" x="530.0" y="272.1"/>
-<!-- Upshur County (2) -->
-<use href="#map-tack" x="481.7" y="455.7"/>
-<use href="#map-tack" x="496.7" y="455.7"/>
-<!-- Mercer County (2) -->
-<use href="#map-tack" x="306.6" y="831.8"/>
-<use href="#map-tack" x="321.6" y="831.8"/>
-<!-- Pocahontas County (1) -->
-<use href="#map-tack" x="534" y="600.9"/>
-<!-- Randolph County (1) -->
-<use href="#map-tack" x="560.5" y="487.3"/>
-<!-- Lewis County (1) -->
-<use href="#map-tack" x="435.5" y="430.5"/>
-<!-- Harrison County (1) -->
-<use href="#map-tack" x="460.1" y="356.9"/>
-<!-- Marion County (1) -->
-<use href="#map-tack" x="481.8" y="304.2"/>
-<!-- Logan County (1) -->
-<use href="#map-tack" x="150.1" y="728.7"/>
-<!-- Jackson County (1) -->
-<use href="#map-tack" x="201.8" y="471.6"/>
-<!-- Raleigh County (1) -->
-<use href="#map-tack" x="287.1" y="744.3"/>
+<g class="pins" font-family="'Barlow Condensed', sans-serif" font-weight="800" fill="#FFFFFF" text-anchor="middle">
+<!-- Marshall County -->
+<g class="pin"><use href="#map-pin" transform="translate(403.8 219.4) scale(20)"/><text x="403.8" y="202.5" font-size="22.4">4</text></g>
+<!-- Monongalia County -->
+<g class="pin"><use href="#map-pin" transform="translate(532.5 264.1) scale(20)"/><text x="532.5" y="247.2" font-size="22.4">2</text></g>
+<!-- Marion County -->
+<g class="pin"><use href="#map-pin" transform="translate(473.8 305.2) scale(20)"/><text x="473.8" y="288.3" font-size="22.4">1</text></g>
+<!-- Harrison County -->
+<g class="pin"><use href="#map-pin" transform="translate(456.1 364.9) scale(20)"/><text x="456.1" y="348.0" font-size="22.4">1</text></g>
+<!-- Lewis County -->
+<g class="pin"><use href="#map-pin" transform="translate(431.5 436.5) scale(20)"/><text x="431.5" y="419.6" font-size="22.4">2</text></g>
+<!-- Upshur County -->
+<g class="pin"><use href="#map-pin" transform="translate(493.2 463.7) scale(20)"/><text x="493.2" y="446.8" font-size="22.4">2</text></g>
+<!-- Jackson County -->
+<g class="pin"><use href="#map-pin" transform="translate(201.8 471.6) scale(20)"/><text x="201.8" y="454.7" font-size="22.4">1</text></g>
+<!-- Randolph County -->
+<g class="pin"><use href="#map-pin" transform="translate(560.5 487.3) scale(20)"/><text x="560.5" y="470.4" font-size="22.4">1</text></g>
+<!-- Putnam County -->
+<g class="pin"><use href="#map-pin" transform="translate(155.1 559.6) scale(20)"/><text x="155.1" y="542.7" font-size="22.4">5</text></g>
+<!-- Cabell County -->
+<g class="pin"><use href="#map-pin" transform="translate(93.2 582.4) scale(20)"/><text x="93.2" y="565.5" font-size="22.4">6</text></g>
+<!-- Kanawha County -->
+<g class="pin"><use href="#map-pin" transform="translate(241.5 599) scale(20)"/><text x="241.5" y="581.1" font-size="19.6">44</text></g>
+<!-- Pocahontas County -->
+<g class="pin"><use href="#map-pin" transform="translate(534 600.9) scale(20)"/><text x="534" y="584.0" font-size="22.4">1</text></g>
+<!-- Lincoln County -->
+<g class="pin"><use href="#map-pin" transform="translate(127.3 646.9) scale(20)"/><text x="127.3" y="630.0" font-size="22.4">1</text></g>
+<!-- Fayette County -->
+<g class="pin"><use href="#map-pin" transform="translate(320.3 678.5) scale(20)"/><text x="320.3" y="661.6" font-size="22.4">4</text></g>
+<!-- Logan County -->
+<g class="pin"><use href="#map-pin" transform="translate(150.1 728.7) scale(20)"/><text x="150.1" y="711.8" font-size="22.4">1</text></g>
+<!-- Raleigh County -->
+<g class="pin"><use href="#map-pin" transform="translate(287.1 744.3) scale(20)"/><text x="287.1" y="727.4" font-size="22.4">1</text></g>
+<!-- Mercer County -->
+<g class="pin"><use href="#map-pin" transform="translate(314.1 837.8) scale(20)"/><text x="314.1" y="820.9" font-size="22.4">2</text></g>
 </g>
 </svg>
 </div>
